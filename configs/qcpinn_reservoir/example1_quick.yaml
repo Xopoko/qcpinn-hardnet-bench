@@ -1,0 +1,8 @@
+seed: 42
+lr: 1.0e-3
+epochs: 50
+collocation: 128
+boundary: 64
+n_qubits: 4
+n_layers: 2
+topologies: [cascade, cross_mesh, alternate, classical]

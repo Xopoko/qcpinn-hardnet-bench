@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m ensurepip --upgrade
+          .venv/bin/python -m pip install --upgrade pip
+          .venv/bin/python -m pip install -e .[dev]
+      - name: Pytest
+        env:
+          PYTEST_DISABLE_PLUGIN_AUTOLOAD: "1"
+        run: .venv/bin/pytest -q
+      - name: Quick experiments
+        run: |
+          .venv/bin/python -m experiments.dae_hardnet.lotka_volterra --quick --cpu
+          .venv/bin/python -m experiments.qcpinn_reservoir.example1_pressure --quick --cpu --topology classical
+          .venv/bin/python -m experiments.dae_hardnet.heat_conduction --quick --cpu
+          .venv/bin/python -m experiments.qcpinn_reservoir.example2_buckley_leverett --quick --cpu --topology classical
+          .venv/bin/python -m experiments.qcpinn_reservoir.example3_convection_diffusion_adsorption --quick --cpu --topology classical
